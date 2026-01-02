@@ -4,6 +4,29 @@
 
 ---
 
+## Table of Contents
+
+- Overview
+- Demo Narrative
+- Quick Start
+- Usage Guide
+- Document Preview Mode
+- Architecture
+- Features
+- Technology Stack
+- Project Structure
+- Testing
+- Troubleshooting
+- API Documentation
+- Commercial Information
+- Judging Criteria Alignment
+- Privacy & Security
+- Contributing
+- License
+- Acknowledgments
+
+---
+
 ## 💡 Overview
 
 LoanDoc Guardian is a desktop application designed for banks and financial institutions to mitigate legal and operational risks in syndicated loan documentation. It uses AI to automatically analyze loan agreements (PDF/DOCX), extract critical clauses, detect inconsistencies, and generate a clear Risk Snapshot for decision-makers.
@@ -34,6 +57,12 @@ LoanDoc Guardian provides:
 - Residual interpretive risk statement always displayed
 - Every risk includes a confidence indicator (High/Medium/Low)
 - Clear disclaimer: This tool provides documentation risk indicators, not legal advice
+
+### Links
+
+- Repository: https://github.com/Rajbharti06/LoanDoc-Guardian
+- Issues: https://github.com/Rajbharti06/LoanDoc-Guardian/issues
+- Owner: Raj Bharti — https://rajbharti.in
 
 ---
 
@@ -235,6 +264,11 @@ LoanDoc Guardian/
 └── README.md               # This file
 ```
 
+### Public Directory Usage
+
+- Place non-sensitive assets (icons, static JSON samples) in `public/`
+- `public/.gitkeep` ensures the folder is tracked even when empty
+
 ---
 
 ## 🧪 Testing
@@ -278,6 +312,9 @@ curl -X POST http://localhost:8000/api/analyze \
 **Problem**: `UnknownErrorException: The API version ... does not match the Worker version ...`  
 **Solution**: Ensure `pdfjs-dist` is upgraded and worker imported as `.mjs`. See [DocumentViewer.tsx](file:///c:/Learnings/REAL%20PROJECTS/LoanDoc%20Guardian/frontend/src/components/DocumentViewer.tsx).
 
+**Problem**: Legit loan agreement flagged as Resume/CV  
+**Solution**: Ensure the document has clear loan-agreement signals near the start (Borrower/Lenders/Agent defined, Events of Default section). The eligibility gate only passes documents with ≥3 signals.
+
 ---
 
 ## 📝 API Documentation
@@ -320,6 +357,15 @@ Once the backend is running, visit:
 
 ---
 
+## Privacy & Security
+
+- Local-first processing: documents are analyzed on your machine
+- No cloud uploads by default; API and frontend run locally
+- Do not include confidential data when filing public issues
+- Avoid committing secrets/keys; this repository does not store any
+
+---
+
 ## 📄 License
 
 This project is built for hackathon/demo purposes.
@@ -335,6 +381,8 @@ This is a hackathon project. For production use, consider:
 - Adding unit and integration tests
 - Implementing proper logging and monitoring
 - Adding PDF annotation persistence and advanced cross-reference resolution
+- Submit issues and pull requests via: https://github.com/Rajbharti06/LoanDoc-Guardian
+- Please follow conservative messaging and banker-safe defaults
 
 ---
 

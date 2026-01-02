@@ -39,6 +39,10 @@ LoanDoc Guardian provides:
 
 ## 🚀 Quick Start
 
+### Repository
+
+- GitHub: https://github.com/Rajbharti06/LoanDoc-Guardian
+
 ### Prerequisites
 
 - **Python 3.11+** (for backend)
@@ -49,8 +53,8 @@ LoanDoc Guardian provides:
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd "LoanDoc Guardian"
+   git clone https://github.com/Rajbharti06/LoanDoc-Guardian.git
+   cd LoanDoc-Guardian
    ```
 
 2. **Set up the Backend**

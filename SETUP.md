@@ -9,6 +9,16 @@
 - Node.js 18+
 - Approx. 1GB free disk space
 
+### Repository
+
+- GitHub: https://github.com/Rajbharti06/LoanDoc-Guardian
+
+Clone:
+```bash
+git clone https://github.com/Rajbharti06/LoanDoc-Guardian.git
+cd LoanDoc-Guardian
+```
+
 ### Step 1: Backend Setup
 
 ```bash

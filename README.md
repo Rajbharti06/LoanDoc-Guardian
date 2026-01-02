@@ -2,7 +2,7 @@
 
 **AI-Powered Risk Intelligence for Syndicated Loan Documentation**
 
----
+LoanDoc Guardian helps banks, legal teams, and compliance professionals reduce documentation risk in large, complex loan agreements — before lawyers spend time on manual review.
 
 ## Table of Contents
 
@@ -29,34 +29,40 @@
 
 ## 💡 Overview
 
-LoanDoc Guardian is a desktop application designed for banks and financial institutions to mitigate legal and operational risks in syndicated loan documentation. It uses AI to automatically analyze loan agreements (PDF/DOCX), extract critical clauses, detect inconsistencies, and generate a clear Risk Snapshot for decision-makers.
+Loan agreements are huge — hundreds of pages with complex clauses, mismatched schedules, and intertwined definitions. Missing a single clause can cost millions in legal fees or worse.
 
-### Demo Narrative
+LoanDoc Guardian helps you find risks early by automatically identifying key clauses, checking consistency, and generating a clear, explainable Risk Snapshot.
 
-LoanDoc Guardian doesn’t try to replace lawyers. It reduces documentation risk before humans spend time reviewing.
+This tool is not legal advice — it’s documentation risk intelligence that helps you prioritize and review more effectively.
 
-### The Problem
+🧠 How It Works (In Human Terms)
 
-- Loan documents are massive (300-800 pages)
-- Manual review is slow, expensive, and error-prone
-- A single missed clause can cost millions
-- Banks need faster, more reliable risk assessment
+Validate the document
+First, LoanDoc Guardian confirms whether your upload is actually a loan agreement. If it isn’t, the tool politely declines to analyze it — no bogus scores, no meaningless outputs.
 
-### The Solution
+Extract key clauses
+It looks for things like financial covenants, events of default, repayment terms, governing law, and other risk-relevant sections.
 
-LoanDoc Guardian provides:
-- **Automated Clause Extraction**: Identifies financial covenants, events of default, repayment terms, and more
-- **Consistency Checks**: Detects missing clauses, definition mismatches, and cross-reference errors
-- **Risk Snapshot**: A 1-page executive summary with compliance score and prioritized risks
-- **Banker-Friendly Interface**: Clean, professional UI designed for financial professionals
+Highlight risks
+Missing schedules, mixed definitions, or ambiguous cross-references are flagged with confidence levels (High / Medium / Low).
 
-### Banker-Credibility Defaults
+Generate a snapshot
+You get a banker-friendly dashboard with a compliance score (capped at a conservative maximum), risks, and clause summaries.
 
-- No score without document validation (eligibility gate must pass)
-- Compliance Score hard-capped at 98 by design
-- Residual interpretive risk statement always displayed
-- Every risk includes a confidence indicator (High/Medium/Low)
-- Clear disclaimer: This tool provides documentation risk indicators, not legal advice
+🛡️ Built-In Credibility Rules
+
+LoanDoc Guardian is designed to feel like something a real bank would use. By default:
+
+It refuses to score documents that aren’t valid loan agreements.
+
+Compliance scores are strictly capped at 98 — no misleading “perfect” ratings.
+
+Results always include a residual interpretive risk disclaimer.
+
+Every flagged risk shows a confidence level.
+
+A general disclaimer appears:
+This tool provides documentation risk indicators, not legal advice.
 
 ### Links
 
@@ -64,250 +70,167 @@ LoanDoc Guardian provides:
 - Issues: https://github.com/Rajbharti06/LoanDoc-Guardian/issues
 - Owner: Raj Bharti — https://rajbharti.in
 
----
+🚀 Quick Start
+Requirements
 
-## 🚀 Quick Start
+Python 3.11+ — backend
 
-### Repository
+Node.js 18+ — frontend
 
-- GitHub: https://github.com/Rajbharti06/LoanDoc-Guardian
+npm or yarn
 
-### Prerequisites
+Installation
+git clone https://github.com/Rajbharti06/LoanDoc-Guardian
+cd LoanDoc-Guardian
 
-- **Python 3.11+** (for backend)
-- **Node.js 18+** (for frontend)
-- **npm** or **yarn**
+Backend
+cd backend
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
 
-### Installation
+pip install -r requirements.txt
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Rajbharti06/LoanDoc-Guardian.git
-   cd LoanDoc-Guardian
-   ```
+Frontend
+cd ../frontend
+npm install
 
-2. **Set up the Backend**
+Run
 
-   ```bash
-   cd backend
-   
-   # Create virtual environment (Windows)
-   python -m venv venv
-   venv\Scripts\activate
-   
-   # Create virtual environment (Mac/Linux)
-   python3 -m venv venv
-   source venv/bin/activate
-   
-   # Install dependencies
-   pip install -r requirements.txt
-   ```
+Start backend:
 
-3. **Set up the Frontend**
+cd backend
+uvicorn main:app --reload --port 8000
 
-   ```bash
-   cd ../frontend
-   npm install
-   ```
 
-### Running the Application
+Start frontend:
 
-1. **Start the Backend Server**
+cd frontend
+npm run dev
 
-   ```bash
-   cd backend
-   venv\Scripts\activate  # Windows
-   # source venv/bin/activate  # Mac/Linux
-   
-   uvicorn main:app --reload --port 8000
-   ```
 
-   The API will be available at `http://localhost:8000`
+Visit the app at the URL shown (usually http://localhost:5173).
 
-2. **Start the Frontend**
+📖 Using LoanDoc Guardian
 
-   ```bash
-   cd frontend
-   npm run dev
-   ```
+Upload a PDF or DOCX
+Drag and drop or browse to select a document.
 
-   The frontend will be available at `http://localhost:5173` (or the port Vite assigns)
+Analyze
+Hit “Analyze Document” and wait a few moments.
 
-3. **Open in Browser**
+Review Results
 
-   Navigate to the frontend URL (typically `http://localhost:5173`)
+Compliance score (0–98)
 
----
+Risk findings (grouped by severity)
 
-## 📖 Usage Guide
+Extracted clause summaries with page pointers
 
-### Analyzing a Document
+Export
+Download a JSON snapshot of the results to share with your team.
 
-1. **Upload Document**
-   - Drag and drop a PDF or DOCX file into the upload zone
-   - Or click to browse and select a file
-   - Supported formats: `.pdf`, `.docx`, `.doc`
+📑 Built-In Document Preview
 
-2. **Analyze**
-   - Click "Analyze Document" button
-   - Wait for processing (typically 10-30 seconds)
+LoanDoc Guardian includes an internal PDF viewer:
 
-3. **Review Results**
-   - View the **Compliance Score** (0-100%)
-   - Review **Risk Findings** organized by severity (High/Medium/Low)
-   - Explore **Extracted Clauses** with summaries and locations
+Scrollable, zoomable preview
 
-4. **Export Report**
-   - Click "Export Risk Snapshot" to download a JSON report
-   - Share with your team or legal counsel
+Toggle highlight layers:
 
-### Sample Analysis
+Detected clauses
 
-Click "View Sample Analysis" to see a demo without uploading a document.
+High-risk issues
 
----
+Medium-risk issues
 
-## 🖥️ Document Preview Mode
+Tooltips explain why a section was flagged and with what confidence
 
-- Full PDF render inside the app with scrolling and zoom
-- Toggle highlight layers:
-  - Detected Clauses
-  - High-Risk Issues
-  - Medium-Risk Issues
-- Highlighting rules:
-  - Clauses: exact paragraph highlight with tooltip (type, summary)
-  - Risks: specific reference highlight with tooltip (issue, impact, confidence)
-- Confidence Legend visible in UI with High / Medium / Low badges
-- Implementation references: [App.tsx](file:///c:/Learnings/REAL%20PROJECTS/LoanDoc%20Guardian/frontend/src/App.tsx), [DocumentViewer.tsx](file:///c:/Learnings/REAL%20PROJECTS/LoanDoc%20Guardian/frontend/src/components/DocumentViewer.tsx)
+🏗️ Architecture (Human View)
 
----
+Backend – FastAPI
 
-## 🏗️ Architecture
+Handles uploads
 
-### Backend (FastAPI)
+Processes documents
 
-- **Document Processing**: Extracts text from PDF/DOCX files
-- **Clause Extraction**: Pattern matching and heuristics to identify key clauses
-- **Risk Detection**: Consistency checks, completeness validation, cross-reference verification
-- **API Endpoints**:
-  - `POST /api/analyze` - Analyze uploaded document
-  - `GET /api/sample` - Get sample analysis for demo
-  - Swagger UI available at `/docs`
+Extracts text and clauses
 
-### Frontend (React + TypeScript)
+Applies risk logic
 
-- **Upload Interface**: Drag-and-drop file upload
-- **Analysis Dashboard**: Real-time results display
-- **Risk Snapshot**: Executive summary with compliance score
-- **Professional UI**: Financial-grade design with clean typography
+APIs:
 
----
+POST /api/analyze — analyze upload
 
-## 🎯 Features
+GET /api/sample — sample demo
 
-### ✅ Core Features
+Swagger UI at /docs
 
-- [x] PDF and DOCX document upload
-- [x] Automated clause extraction (Financial Covenants, Events of Default, Repayment Terms, etc.)
-- [x] Consistency and completeness checks
-- [x] Risk severity classification (High/Medium/Low)
-- [x] Compliance score calculation
-- [x] Risk Snapshot generation
-- [x] Export functionality
+Frontend – React + TypeScript
 
-### 🔮 Future Enhancements
+Upload UI
 
-- [ ] LLM integration for advanced semantic understanding
-- [ ] Market standard comparison (LMA/LSTA templates)
-- [ ] Portfolio analytics across multiple documents
-- [ ] Enterprise integration (LoanIQ, etc.)
-- [ ] PDF report generation (not just JSON)
-- [ ] Document comparison (original vs. amendments)
-- [ ] User authentication and document history
+Dashboard with results
 
----
+Document viewer
 
-## 🛠️ Technology Stack
+✅ Features
 
-### Backend
-- **FastAPI** - Modern Python web framework
-- **pdfplumber** - PDF text extraction
-- **python-docx** - Word document processing
-- **Pydantic** - Data validation
+✔ PDF/DOCX upload
+✔ Clause extraction
+✔ Consistency checks
+✔ Confidence-graded risk classification
+✔ Exportable Risk Snapshot
+✔ Highlighted document preview
 
-### Frontend
-- **React 19** - UI framework
-- **TypeScript** - Type safety
-- **Vite** - Build tool
-- **CSS3** - Styling (financial-grade design)
+🌟 Future Ideas
 
----
+(Planned improvements)
 
-## 📁 Project Structure
+Deep semantic LLM support
 
-```
-LoanDoc Guardian/
-├── backend/
-│   ├── main.py              # FastAPI application
-│   ├── requirements.txt     # Python dependencies
-│   └── venv/               # Virtual environment
-├── frontend/
-│   ├── src/
-│   │   ├── App.tsx         # Main React component
-│   │   ├── App.css         # Application styles
-│   │   ├── index.css       # Global styles
-│   │   └── main.tsx         # Entry point
-│   ├── package.json        # Node dependencies
-│   └── vite.config.ts      # Vite configuration
-├── public/                 # Assets to be published (GitHub-friendly)
-├── DESIGN_DOC.md           # Product design document
-└── README.md               # This file
-```
+Market template comparison (LMA/LSTA)
 
-### Public Directory Usage
+Multiple document portfolio insights
 
-- Place non-sensitive assets (icons, static JSON samples) in `public/`
-- `public/.gitkeep` ensures the folder is tracked even when empty
+Enterprise system integrations
 
----
+Beautiful PDF report export
 
-## 🧪 Testing
+Document amendments diff viewer
 
-### Backend API Testing
+User login and history
 
-```bash
+🧪 Testing the API
+
+Try these from command-line:
+
 # Health check
 curl http://localhost:8000/health
 
 # Sample analysis
 curl http://localhost:8000/api/sample
 
-# Analyze document (requires file)
-curl -X POST http://localhost:8000/api/analyze \
-  -F "file=@path/to/document.pdf"
-```
+# Analyze real file
+curl -X POST http://localhost:8000/api/analyze -F "file=@my_loan.pdf"
 
----
+🤝 Why This Matters
 
-## 🐛 Troubleshooting
+For banks, legal ops, and compliance teams:
 
-### Backend Issues
+Early risk signals save time
 
-**Problem**: `ModuleNotFoundError`  
-**Solution**: Ensure virtual environment is activated and dependencies are installed
+Manual review becomes smarter, not slower
 
-**Problem**: `Port 8000 already in use`  
-**Solution**: Change port: `uvicorn main:app --reload --port 8001`
+Review costs go down
 
-### Frontend Issues
+Teams can focus on what actually matters
 
-**Problem**: `Cannot connect to API`  
-**Solution**: 
-- Ensure backend is running on port 8000
-- Check `VITE_API_URL` in `.env` file (if using custom URL)
+LoanDoc Guardian is proof that AI can help reduce risk — without replacing human judgment.
 
-**Problem**: `File upload fails`  
-**Solution**: Ensure file is PDF or DOCX format, and size is reasonable (< 50MB)
+🙏 Acknowledgments
 
 **Problem**: `UnknownErrorException: The API version ... does not match the Worker version ...`  
 **Solution**: Ensure `pdfjs-dist` is upgraded and worker imported as `.mjs`. See [DocumentViewer.tsx](file:///c:/Learnings/REAL%20PROJECTS/LoanDoc%20Guardian/frontend/src/components/DocumentViewer.tsx).

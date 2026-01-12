@@ -75,13 +75,13 @@ This tool provides documentation risk indicators, not legal advice.
 ## 📸 Screenshots
 
 ### Landing Page
-![LoanDoc Guardian – Landing](./landing%20page.png)
+![LoanDoc Guardian – Landing](./images/landing%20page.png)
 
 ### Analysis Results (Snapshot 1)
-![LoanDoc Guardian – Results 1](./Result1.png)
+![LoanDoc Guardian – Results 1](./images/Result1.png)
 
 ### Analysis Results (Snapshot 2)
-![LoanDoc Guardian – Results 2](./Result2.png)
+![LoanDoc Guardian – Results 2](./images/Result2.png)
 
 ---
 
